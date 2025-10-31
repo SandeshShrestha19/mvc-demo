@@ -1,0 +1,47 @@
+﻿@model IEnumerable<BankingSystem.Models.BankAccount>
+
+@{
+    ViewData["Title"] = "Accounts";
+}
+
+<div style="font-family: Verdana;">
+    <h2>Account List</h2>
+
+    <p>
+        <a href="/BankAccount/Create" class="btn btn-primary">Create New Account</a>
+    </p>
+
+    @if (Model == null || !Model.Any())
+    {
+        <p>No accounts found.</p>
+    }
+    else
+    {
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th>Account Number</th>
+                    <th>Holder Name</th>
+                    <th>Balance</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.AccountNumber</td>
+                        <td>@item.HolderName</td>
+                        <td>@item.Balance.ToString("C")</td> 
+                        <td>
+                            @Html.ActionLink("Deposit", "Deposit", new { accountNumber = item.AccountNumber }, new { @class = "btn btn-sm btn-primary" }) |
+                            @Html.ActionLink("Withdraw", "Withdraw", new { accountNumber = item.AccountNumber }, new { @class = "btn btn-sm btn-success" }) |
+                            @Html.ActionLink("Details", "Details", new { accountNumber = item.AccountNumber }, new { @class = "btn btn-sm btn-secondary" }) |
+                            @Html.ActionLink("Delete", "Delete", new { accountNumber = item.AccountNumber }, new { @class = "btn btn-sm btn-danger" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

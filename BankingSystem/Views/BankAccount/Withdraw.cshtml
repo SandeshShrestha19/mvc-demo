@@ -1,0 +1,31 @@
+﻿@{
+    ViewBag.Title = "Withdraw";
+}
+
+<div class="container mt-4" style="font-family: Verdana;">
+    <h2 class="mb-3">Withdraw Funds</h2>
+
+    <form method="post">
+        @Html.AntiForgeryToken()
+
+        <!-- Deposit Amount -->
+        <div class="form-group mb-3">
+            <label for="Amount" class="form-label fw-bold">Withdraw Amount</label>
+            <input type="number"
+                   name="Amount"
+                   id="Amount"
+                   class="form-control"
+                   placeholder="Enter amount to deposit"
+                   step="1"
+                   min="0"
+                   required />
+        </div>
+
+        <!-- Submit button -->
+        <div class="form-group">
+            <input type="submit" value="Withdraw" class="btn btn-primary" />
+            <a href="/BankAccount/Index" class="btn btn-secondary ms-2">Back to List</a>
+        </div>
+    </form>
+</div>
+
